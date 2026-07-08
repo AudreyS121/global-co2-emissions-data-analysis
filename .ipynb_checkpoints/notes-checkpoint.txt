@@ -1,0 +1,13 @@
+Sort [years, country name]
+# Sort dataset by year and country name for future clarity
+df = df.sort_values(by=["Year", "Country Name"])
+
+df.iloc[:10]
+
+---
+
+Add sql when joining population dataset 
+
+---
+
+Add the emissions with the same year, could store in new dataframe, and connect THAT with the population one
