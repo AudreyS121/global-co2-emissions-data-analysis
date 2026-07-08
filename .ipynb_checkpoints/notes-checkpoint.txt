@@ -11,3 +11,10 @@ Add sql when joining population dataset
 ---
 
 Add the emissions with the same year, could store in new dataframe, and connect THAT with the population one
+
+focused on Co2 emissions in Oceania region
+
+could store geo_2d as vector / similar
+
+--
+Scale the values into Tonnes rather than KT for better representation in data
