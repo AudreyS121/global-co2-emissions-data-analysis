@@ -18,3 +18,37 @@ could store geo_2d as vector / similar
 
 --
 Scale the values into Tonnes rather than KT for better representation in data
+
+-----------------
+For the analysis, I will also be using a world population dataset, and filtering it to the desired countries and time period, and finally joining it to the CO2 emissions dataset
+
+# Get unique country names
+countries = df["Country Name"].unique()
+print(countries)
+
+file_path_two = "datasets/population.csv"
+
+df_populations = pd.read_csv(file_path_two)
+df_populations.head()
+
+from sqlalchemy import create_engine, text
+engine = create_engine('sqlite://', echo=False)
+df_total_em_by_ctry_by_yr.to_sql(name='emissions_by_ctry_by_yr', con=engine, if_exists="replace")
+
+# Read second dataset into sql
+df_populations.to_sql(name='populations', con=engine)
+# DELETE * FROM 'emissions_by_ctry_by_yr' WHERE 'Year' = 1970;
+
+# SQL
+
+def execute_query(input):
+    input = text(input)
+    with engine.connect() as con:
+        res = con.execute(text(sql_input))
+        
+sql_input = "SELECT * FROM 'emissions_by_ctry_by_yr';"
+with engine.connect() as con:
+    res = con.execute(text(sql_input))
+
+print(pd.read_sql('emissions_by_ctry_by_yr', con=engine)) 
+# USE LATER TO DISPLAY RESULTS

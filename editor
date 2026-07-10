@@ -1,0 +1,11 @@
+DELETE FROM population
+WHERE 'Year' < 1970;
+
+SELECT * FROM population;
+
+CREATE TABLE co2_emissions (
+    'Year' INT,
+    'Country Name' TEXT,
+    'Co2 Emissions in KT' FLOAT
+
+)
